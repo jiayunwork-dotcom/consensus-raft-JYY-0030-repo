@@ -46,6 +46,9 @@ func NewInMemory(peers []uint64) *InMemory {
 func (t *InMemory) Send(msg node.Message) error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	if t.closed {
+		return ErrClosed
+	}
 	if _, ok := t.mailbox[msg.To]; !ok {
 		return ErrUnknownPeer
 	}
@@ -69,6 +72,7 @@ func (t *InMemory) Receive(id uint64) ([]node.Message, error) {
 func (t *InMemory) Close() error {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	t.closed = true
 	return nil
 }
 

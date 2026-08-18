@@ -24,7 +24,7 @@ func (m Message) String() string {
 
 // IsRequest reports whether this is a request (as opposed to a response).
 func (m Message) IsRequest() bool {
-	return true
+	return m.Type == MsgRequestVote || m.Type == MsgAppendEntries
 }
 
 // IsResponse reports whether this is a response.
